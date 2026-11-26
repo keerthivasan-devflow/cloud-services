@@ -1,0 +1,136 @@
+// Example 1: Simple Groovy Script - Declarative Pipeline Code To Execute "Hello World"
+pipeline {
+    agent any
+    stages {
+        stage('Stage 1 - Hello World Program') {
+            steps {
+                echo 'Hello World to Jenkins - CI/CD Pipeline'
+            }
+        }
+    }
+}
+
+// Example 2: Error Handling
+pipeline {
+    agent any
+    stages {
+        stage('Stage 1 - Hello World Program') {
+            steps {
+                echo 'Hello World to Jenkins - CI/CD Pipeline'
+            }
+        }
+    }
+
+    post {
+        always {
+            echo 'This is overall pipeline message for successful execution of a pipeline.'
+        }
+        success {
+            echo 'Pipeline Job Executed Successfully.'
+        }
+        failure {
+            echo 'Pipeline job failed.'
+        }
+    }
+}
+
+// Example 3: Environment Variables Set Up - Pipeline-Level
+
+pipeline {
+    agent any
+    environment {
+        name = 'Bolmeyer Lauren'
+        age = 18
+    }
+    stages {
+        stage('State 1 - Environment Variables Configuration') {
+            steps {
+                echo "Hello ${env.name}! You're under ${env.age}!"
+            }
+        }
+
+        stage('Stage 2 - Person Information') {
+            steps {
+                echo "I'm ${env.name} and ${env.age} years old."
+            }
+        }
+    }
+}
+
+// Example 4: Environment Variables Set Up - Stage-Level
+
+pipeline {
+    agent any
+    stages {
+        stage('State 1 - Environment Variables Configuration') {
+            environment {
+                name = 'Bolmeyer Lauren'
+                age = 18
+            }
+            steps {
+                echo "Hello ${env.name}! You're under ${env.age}!"
+            }
+        }
+
+        stage('Stage 2 - Person Information') {
+            steps {
+                // Note: Here the values of 'name' and 'age' will be 'null'
+                echo "I'm ${env.name} and ${env.age} years old."
+            }
+        }
+    }
+}
+
+// Example 5: Parameters Directive Support - Can be defined only at pipeline-level.
+pipeline {
+    agent any
+    parameters {
+        choice(name:'environment', choices:['development', 'stage', 'production'], description: 'Choose the right environment to run the pipeline job')
+        booleanParam(name: 'startBuildProcess', defaultValue: false, description: 'Give permission to run pipeline job')
+    }
+    stages {
+        stage('Stage 1 - Production Release Support') {
+            steps {
+                echo "Deploy the project in ${params.environment}"
+                script {
+                    // Note: Groovy supports only '==' to check value equality. [Double Equal Operator]
+                    if (params.environment == 'production') {
+                        echo 'Deploying to production environment build process has been started'
+                    }else {
+                        echo 'Skipped the production deployment'
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Example 6: Parallel Feature
+pipeline {
+    agent any
+    stages {
+        stage('Parallel Stages') {
+            parallel {
+                stage('Stage 1') {
+                    steps {
+                        script {
+                            for (int i = 1; i <= 5; i++) {
+                                echo "Hello $i"
+                            }
+                        }
+                    }
+                }
+
+                stage('Stage 2') {
+                    steps {
+                        script {
+                            for (int i = 1; i <= 5; i++) {
+                                echo "World $i"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
