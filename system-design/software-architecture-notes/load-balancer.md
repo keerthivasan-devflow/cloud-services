@@ -62,3 +62,9 @@ Note that the main solution is High Availability (HA) Load Balancing. Generally 
 
 - L4 Load Balancer (Faster) - 4th Layer of OSI → IP address and port information
 - L7 Load Balancer (Slower) - 7th Layer of OSI → Header such as Cookies, Content-Type, Host etc
+
+## Load Balancer Status Code
+
+- 502 Bad Gateway Load balancer/reverse proxy receives an invalid response from the backend server.
+- 504 Gateway Timeout Load balancer/reverse proxy does not receive a response from the backend server within the allowed time.
+- 503 Service Unavailable - Server is temporarily unable to handle requests, possibly because it is down or overloaded.
