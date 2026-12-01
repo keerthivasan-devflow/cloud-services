@@ -1,6 +1,10 @@
-## Cloud Introduction
+## AWS Load Balancer
 
-- Server
+- Load balancer introduction
+- Load balancer types
+- ALB vs NLB chart differences
+- HTTP vs HTTPS
+- TCP - https://www.geeksforgeeks.org/computer-networks/what-is-transmission-control-protocol-tcp/
 
 ## Compute Services
 

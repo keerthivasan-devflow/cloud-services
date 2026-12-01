@@ -73,3 +73,16 @@ Challenges:
 1. Single server → Local storage is possible.
 2. Multiple servers → Shared storage is generally needed for common application data.
 3. Large-scale systems → Distributed databases, replication, partitioning, and other techniques may be required.
+
+## Database Scaling Techniques (Insta - codeamour)
+
+- Indexing - Fast Lookups via index pointers
+- Vertical Scaling - Add more power to one server
+- Caching - Server hot data from memory
+- Sharding - Split data across many servers or nodes
+- Replication - replicas
+- Query Optimization - rewrite queries to run faster
+- Connection Pooling - Reuse open DB connections
+- Vertical Partitioning - Split columns into different tables
+- Denormalization - precompute joins into one table
+- Materialized Views - Cache query results as tables
